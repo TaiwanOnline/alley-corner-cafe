@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#12100D" />
+<title>巷口咖啡店</title>
+
+<!-- 加到主畫面：App 圖示與全螢幕開啟 -->
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/webp" href="icons/icon-192.webp" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="巷口咖啡" />
+<meta name="application-name" content="巷口咖啡" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#12100D;
+    --card:#211B16;
+    --ink:#F3EADF;
+    --muted:#A08F7F;
+    --accent:#D69A56;
+    --accent-soft:#2A2118;
+    --line:rgba(243,234,223,.09);
+    --radius:20px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;margin:0;}
+  body{
+    background:#080706;
+    background-image:radial-gradient(circle at 50% 0%, #241C14 0%, #14100C 45%, #080706 100%);
+    font-family:"Noto Sans TC",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",sans-serif;
+    color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .phone{position:relative; width:100%; max-width:430px; height:100dvh; max-height:900px; background:var(--bg); overflow:hidden; display:flex; flex-direction:column;}
+  @media (min-width:520px){
+    .phone{height:min(900px,94vh); border-radius:38px; box-shadow:0 50px 90px -20px rgba(0,0,0,.85), 0 0 0 10px #0B0A09, 0 0 0 11px #3A322A, 0 0 90px -10px rgba(214,154,86,.22);}
+    .phone::before{content:""; position:absolute; top:10px; left:50%; transform:translateX(-50%); width:104px; height:26px; border-radius:999px; background:#000; z-index:40;}
+  }
+
+  .views{position:relative; flex:1; min-height:0;}
+  .view{position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; padding-bottom:104px; display:none; scrollbar-width:none; overscroll-behavior:contain;}
+  .view::-webkit-scrollbar{display:none;}
+  .view.active{display:block; animation:fade .38s ease both;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+  .hero{position:relative; height:58vh; min-height:330px; max-height:460px;}
+  .hero img{width:100%; height:100%; object-fit:cover; display:block; filter:brightness(.72) saturate(1.05) contrast(1.05);}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(to bottom, rgba(10,8,6,.62) 0%, rgba(10,8,6,.12) 30%, rgba(10,8,6,.45) 62%, var(--bg) 100%);}
+  .hero-top{position:absolute; top:0; left:0; right:0; z-index:2; display:flex; align-items:center; justify-content:space-between; padding:calc(18px + env(safe-area-inset-top)) 20px 0; color:#F3EADF;}
+  .brand-mark{font-family:"Noto Serif TC",serif; font-size:13px; letter-spacing:.32em; opacity:.85; text-transform:uppercase;}
+  .hero-top .icon-btn{width:38px; height:38px; border-radius:50%; background:rgba(20,16,12,.45); backdrop-filter:blur(8px); border:1px solid rgba(243,234,223,.22); display:grid; place-items:center; color:#EFD9C0;}
+  .hero-text{position:absolute; left:24px; right:24px; bottom:22px; z-index:2; color:#F7EFE4;}
+  .eyebrow{font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:#D69A56; margin-bottom:10px;}
+  .hero-text h1{font-family:"Noto Serif TC",serif; font-weight:600; font-size:38px; line-height:1.15; margin:0 0 8px; letter-spacing:.06em;}
+  .hero-text p{margin:0; font-size:13.5px; font-weight:300; letter-spacing:.08em; color:rgba(247,239,228,.72);}
+
+  .section{padding:26px 22px 0;}
+  .section h2{font-family:"Noto Serif TC",serif; font-size:21px; font-weight:600; margin:0 0 4px; letter-spacing:.04em; color:var(--ink);}
+  .section .sub{color:var(--muted); font-size:12.5px; margin:0 0 16px; font-weight:300; letter-spacing:.05em;}
+
+  .status-row{display:flex; align-items:center; gap:10px; margin:-10px 22px 0; position:relative; z-index:3;}
+  .status-pill{display:inline-flex; align-items:center; gap:7px; background:var(--card); border-radius:999px; padding:9px 15px; font-size:12px; font-weight:400; letter-spacing:.04em; color:#E7DACB; border:1px solid rgba(243,234,223,.08);}
+  .dot{width:7px;height:7px;border-radius:50%;background:#6DBE7C;box-shadow:0 0 0 3px rgba(109,190,124,.16);}
+  .rating-pill{display:inline-flex; align-items:center; gap:6px; background:var(--card); border:1px solid rgba(243,234,223,.08); border-radius:999px; padding:9px 15px; font-size:12px; color:#E7DACB;}
+  .rating-pill span{color:var(--accent); font-weight:700;}
+
+  .quick{display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:22px 22px 0;}
+  .qcard{background:linear-gradient(160deg,#241D17,#1B1612); border-radius:var(--radius); padding:16px 16px 18px; border:1px solid rgba(243,234,223,.07);}
+  .qcard .k{font-size:11px; letter-spacing:.22em; color:var(--accent); margin-bottom:8px;}
+  .qcard .v{font-family:"Noto Serif TC",serif; font-size:16px; font-weight:600; line-height:1.35; color:#F5EADC;}
+  .qcard .n{font-size:11.5px; color:var(--muted); margin-top:6px; font-weight:300;}
+
+  .pick{margin:18px 22px 0; color:#F5EADC; background:linear-gradient(150deg,#33271B 0%,#241C15 55%,#1C1712 100%); border:1px solid rgba(214,154,86,.28); border-radius:24px; padding:22px; position:relative; overflow:hidden;}
+  .pick::after{content:""; position:absolute; right:-50px; top:-60px; width:170px; height:170px; border-radius:50%; background:radial-gradient(circle,rgba(214,154,86,.22),transparent 70%);}
+  .pick .k{font-size:10.5px; letter-spacing:.28em; color:var(--accent); margin-bottom:12px;}
+  .pick h3{font-family:"Noto Serif TC",serif; font-size:22px; margin:0 0 8px; font-weight:600; letter-spacing:.04em;}
+  .pick p{margin:0; font-size:12.5px; line-height:1.75; color:rgba(245,234,220,.62); font-weight:300;}
+  .pick .price{position:absolute; right:22px; bottom:20px; font-family:"Noto Serif TC",serif; font-size:15px; color:var(--accent);}
+
+  .menu-block{margin-bottom:26px;}
+  .menu-block h3{font-family:"Noto Serif TC",serif; font-size:13px; font-weight:600; letter-spacing:.26em; color:var(--accent); margin:0 0 4px;}
+  .menu-block .mb-sub{font-size:11.5px; color:var(--muted); font-weight:300; margin:0 0 12px; letter-spacing:.06em;}
+  .item{display:flex; align-items:flex-start; gap:12px; padding:13px 0; border-bottom:1px solid var(--line);}
+  .item:last-child{border-bottom:0;}
+  .item .txt{flex:1;}
+  .item .name{font-size:14.5px; font-weight:500; letter-spacing:.03em; display:flex; align-items:center; gap:7px; color:#F3E9DC;}
+  .item .name .tag{font-size:9.5px; font-weight:500; letter-spacing:.1em; color:#20180F; background:var(--accent); border-radius:4px; padding:2px 5px; transform:translateY(-1px);}
+  .item .desc{font-size:11.5px; color:var(--muted); font-weight:300; margin-top:4px; letter-spacing:.04em;}
+  .item .price{font-family:"Noto Serif TC",serif; font-size:14px; padding-top:1px; white-space:nowrap; color:#E3D3BF;}
+
+  .note{margin:0 22px 4px; background:var(--accent-soft); border:1px solid rgba(214,154,86,.18); border-radius:16px; padding:14px 16px; font-size:11.5px; line-height:1.7; color:#CDB392; font-weight:300;}
+
+  .story-img{margin:0 22px; border-radius:24px; overflow:hidden; border:1px solid rgba(243,234,223,.08);}
+  .story-img img{width:100%; display:block; aspect-ratio:1/1; object-fit:cover; filter:brightness(.82) saturate(1.02);}
+  .story-copy{padding:22px 22px 0; font-size:13.5px; line-height:2; color:#BCAB99; font-weight:300; letter-spacing:.03em;}
+  .story-copy p{margin:0 0 14px;}
+  .story-copy strong{font-weight:500; color:#F3E9DC;}
+  .values{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; padding:8px 22px 0;}
+  .value{background:var(--card); border-radius:16px; padding:16px 12px; text-align:center; border:1px solid rgba(243,234,223,.07);}
+  .value .big{font-family:"Noto Serif TC",serif; font-size:19px; color:var(--accent); margin-bottom:6px;}
+  .value .cap{font-size:10.5px; color:var(--muted); letter-spacing:.1em; line-height:1.5;}
+  .quote{margin:20px 22px 0; padding:4px 0 4px 18px; border-left:2px solid var(--accent); font-family:"Noto Serif TC",serif; font-size:15px; line-height:1.9; color:#CBB49A;}
+
+  .map{margin:0 22px; height:170px; border-radius:22px; overflow:hidden; position:relative; background:#1A1511; background-image:linear-gradient(90deg, rgba(243,234,223,.05) 1px, transparent 1px),linear-gradient(rgba(243,234,223,.05) 1px, transparent 1px),linear-gradient(115deg, #241E18 0 8%, transparent 8% 100%),linear-gradient(200deg, #201A15 0 6%, transparent 6% 100%); background-size:38px 38px, 38px 38px, 100% 100%, 100% 100%; border:1px solid rgba(243,234,223,.08);}
+  .pin{position:absolute; left:52%; top:46%; transform:translate(-50%,-100%); display:flex; flex-direction:column; align-items:center;}
+  .pin .ball{width:34px;height:34px;border-radius:50%;background:var(--accent); border:3px solid #17120E; box-shadow:0 0 0 6px rgba(214,154,86,.14); display:grid;place-items:center;color:#20180F;font-size:15px;}
+  .pin .label{margin-top:8px; background:#241E18; border:1px solid rgba(243,234,223,.1); border-radius:8px; padding:5px 9px; font-size:11px; font-weight:500; color:#EFE2D3; white-space:nowrap; letter-spacing:.04em;}
+  .info-list{padding:18px 22px 0;}
+  .info{display:flex; gap:14px; padding:15px 0; border-bottom:1px solid var(--line);}
+  .info:last-child{border-bottom:0;}
+  .info .ic{width:34px;height:34px;border-radius:11px;background:var(--accent-soft); border:1px solid rgba(214,154,86,.16); display:grid;place-items:center;color:var(--accent);flex:none;}
+  .info .lb{font-size:10.5px; letter-spacing:.2em; color:var(--muted); margin-bottom:5px;}
+  .info .va{font-size:13.5px; line-height:1.7; letter-spacing:.02em; color:#E8DCCD;}
+  .info .va small{font-size:11.5px; color:var(--muted); font-weight:300; display:block; margin-top:3px; letter-spacing:.04em;}
+
+  .cta{margin:22px 22px 0; display:flex; gap:10px;}
+  .btn{flex:1; text-align:center; padding:15px; border-radius:999px; font-size:13px; font-weight:500; letter-spacing:.08em; text-decoration:none; border:1px solid transparent;}
+  .btn.primary{background:linear-gradient(160deg,#E0A967,#C2873F); color:#1E1610; box-shadow:0 12px 28px -14px rgba(214,154,86,.65);}
+  .btn.ghost{background:transparent; color:#E8DCCD; border-color:rgba(243,234,223,.18);}
+
+  .footer-note{text-align:center; font-size:10.5px; color:#6E6156; letter-spacing:.14em; padding:28px 22px 0; font-weight:300;}
+
+  .tabbar{flex:none; position:relative; z-index:20; display:grid; grid-template-columns:repeat(4,1fr); background:rgba(18,16,13,.94); backdrop-filter:blur(18px); border-top:1px solid rgba(243,234,223,.08); padding:9px 6px calc(9px + env(safe-area-inset-bottom));}
+  .tab{background:none;border:0;font-family:inherit;cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; padding:6px 0; color:#7C6F63; transition:color .2s ease;}
+  .tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease;}
+  .tab .lb{font-size:10px; letter-spacing:.1em;}
+  .tab.active{color:var(--accent);}
+  .tab.active svg{transform:translateY(-1px); filter:drop-shadow(0 0 8px rgba(214,154,86,.45));}
+  .tab.active .lb{font-weight:500;}
+</style>
+</head>
+<body>
+  <div class="phone">
+    <div class="views" id="views">
+
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <img src="images/shop.webp" alt="巷口咖啡店的木質店面與巷弄光影" />
+          <div class="hero-top">
+            <div class="brand-mark">Alley Corner</div>
+            <div class="icon-btn" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M12 20s-7-4.35-7-9.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5C19 15.65 12 20 12 20z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="hero-text">
+            <div class="eyebrow">Since 2019 · 台北</div>
+            <h1>巷口咖啡店</h1>
+            <p>轉個彎，剛好遇見一杯好咖啡。</p>
+          </div>
+        </div>
+
+        <div class="status-row">
+          <div class="status-pill"><i class="dot"></i>現在營業中 · 至 18:00</div>
+          <div class="rating-pill"><span>4.9</span> ★ · 128 則</div>
+        </div>
+
+        <div class="quick">
+          <div class="qcard">
+            <div class="k">今日豆單</div>
+            <div class="v">衣索比亞<br />耶加雪菲</div>
+            <div class="n">花香・柑橘・中淺焙</div>
+          </div>
+          <div class="qcard">
+            <div class="k">本週甜點</div>
+            <div class="v">手作檸檬塔</div>
+            <div class="n">每日限量 12 個</div>
+          </div>
+        </div>
+
+        <div class="pick">
+          <div class="k">店長推薦</div>
+          <h3>巷口配方拿鐵</h3>
+          <p>中焙豆與小農鮮乳的平衡，入口是堅果與焦糖，尾韻留下一點可可的苦甜。是我們每天開店先為自己沖的那一杯。</p>
+          <div class="price">NT$ 130</div>
+        </div>
+
+        <div class="section">
+          <h2>八坪的轉角</h2>
+          <p class="sub">沒有招牌燈，只有一盞總是亮著的黃燈</p>
+          <div class="story-copy" style="padding:0;">
+            <p>我們把店開在市場旁的巷子裡，座位只有十二個。早上是趕著上班的人，下午是推著嬰兒車的鄰居，傍晚則留給想安靜讀幾頁書的你。</p>
+          </div>
+        </div>
+
+        <div class="footer-note">巷口咖啡 · 台北市大安區文昌街 21 巷 3 號</div>
+      </section>
+
+      <section class="view" id="view-menu">
+        <div class="section" style="padding-top:calc(34px + env(safe-area-inset-top));">
+          <h2>菜單</h2>
+          <p class="sub">豆子每兩週換一次，價目以現場為主</p>
+        </div>
+
+        <div class="section" style="padding-top:8px;">
+          <div class="menu-block">
+            <h3>手沖單品</h3>
+            <p class="mb-sub">Pour Over · 皆為淺中焙，附小杯冰鎮</p>
+            <div class="item"><div class="txt"><div class="name">巷口配方 <span class="tag">推薦</span></div><div class="desc">堅果・可可・黑糖，溫順不酸的日常</div></div><div class="price">150</div></div>
+            <div class="item"><div class="txt"><div class="name">衣索比亞 耶加雪菲</div><div class="desc">茉莉花・柑橘・蜂蜜，乾淨明亮</div></div><div class="price">180</div></div>
+            <div class="item"><div class="txt"><div class="name">哥倫比亞 薇拉</div><div class="desc">焦糖・紅糖・烤核果，厚實甜感</div></div><div class="price">180</div></div>
+          </div>
+
+          <div class="menu-block">
+            <h3>義式咖啡</h3>
+            <p class="mb-sub">Espresso · 使用小農鮮乳</p>
+            <div class="item"><div class="txt"><div class="name">巷口拿鐵 <span class="tag">招牌</span></div><div class="desc">雙份濃縮，奶泡細緻，可換燕麥奶 +20</div></div><div class="price">130</div></div>
+            <div class="item"><div class="txt"><div class="name">卡布奇諾</div><div class="desc">奶泡厚一些，適合慢慢喝</div></div><div class="price">120</div></div>
+            <div class="item"><div class="txt"><div class="name">濃縮咖啡</div><div class="desc">單份 60 / 雙份 90，附氣泡水</div></div><div class="price">60</div></div>
+            <div class="item"><div class="txt"><div class="name">西西里咖啡</div><div class="desc">現榨檸檬與冰濃縮，盛夏限定</div></div><div class="price">140</div></div>
+          </div>
+
+          <div class="menu-block">
+            <h3>特調與甜點</h3>
+            <p class="mb-sub">Sweet &amp; Special</p>
+            <div class="item"><div class="txt"><div class="name">桂花冷萃</div><div class="desc">18 小時低溫萃取，拌入自熬桂花蜜</div></div><div class="price">160</div></div>
+            <div class="item"><div class="txt"><div class="name">黑糖拿鐵</div><div class="desc">炙燒黑糖脆殼，熱的更好喝</div></div><div class="price">150</div></div>
+            <div class="item"><div class="txt"><div class="name">手作檸檬塔 <span class="tag">限量</span></div><div class="desc">酸度偏高，塔皮當日現烤</div></div><div class="price">110</div></div>
+            <div class="item"><div class="txt"><div class="name">巷口布丁</div><div class="desc">焦糖微苦，蛋香濃，配黑咖啡剛好</div></div><div class="price">90</div></div>
+          </div>
+        </div>
+
+        <div class="note">內用低消一杯飲品，不限時。提供插座與 Wi-Fi，假日尖峰時段座位保留 90 分鐘。</div>
+        <div class="footer-note">外帶自備杯折 10 元 · 豆子半磅 450 元起</div>
+      </section>
+
+      <section class="view" id="view-story">
+        <div class="section" style="padding-top:calc(34px + env(safe-area-inset-top));">
+          <h2>巷子裡的故事</h2>
+          <p class="sub">A small shop, a long habit</p>
+        </div>
+
+        <div class="story-img">
+          <img src="images/latte.webp" alt="木桌上的一杯拉花拿鐵與手作餅乾" />
+        </div>
+
+        <div class="story-copy">
+          <p>2019 年冬天，我們租下這個原本是修鞋店的<strong>八坪轉角</strong>。房東說這條巷子早上很吵、下午很靜，問我們確定要開咖啡店嗎？我們說，就是想開在這種地方。</p>
+          <p>沒有華麗的裝潢，只留了原本的磨石子地板和那扇會卡住的木門。吧台是朋友幫忙釘的，菜單寫在玻璃上，<strong>每天擦掉、每天重寫</strong>。</p>
+          <p>我們相信一杯咖啡不需要很複雜：豆子新鮮、水溫對、奶泡打得剛好，剩下的交給時間。也希望你走進來的時候，可以先放下手機，聞一下今天的豆子。</p>
+        </div>
+
+        <div class="values">
+          <div class="value"><div class="big">8</div><div class="cap">坪的<br />空間</div></div>
+          <div class="value"><div class="big">12</div><div class="cap">個<br />座位</div></div>
+          <div class="value"><div class="big">14</div><div class="cap">天換<br />一次豆</div></div>
+        </div>
+
+        <div class="quote">「咖啡是巷口的語言，<br />我們只是負責把它煮好。」</div>
+
+        <div class="section">
+          <h2>一起工作的人</h2>
+          <p class="sub">三個人的小店，輪流顧店與烘豆</p>
+          <div class="story-copy" style="padding:0;">
+            <p><strong>阿凱</strong>｜烘豆與手沖。原本在科技業寫程式，2018 年跑去咖啡館當學徒。<br /><strong>小綠</strong>｜甜點。檸檬塔和布丁都是她的配方，堅持不加吉利丁。<br /><strong>Momo</strong>｜店貓。負責佔位子與接受拍照，請勿餵食。</p>
+          </div>
+        </div>
+
+        <div class="footer-note">如果你也喜歡這條巷子，歡迎留下來久一點。</div>
+      </section>
+
+      <section class="view" id="view-visit">
+        <div class="section" style="padding-top:calc(34px + env(safe-area-inset-top));">
+          <h2>來坐坐</h2>
+          <p class="sub">捷運大安站 3 號出口，步行 4 分鐘</p>
+        </div>
+
+        <div class="map" role="img" aria-label="巷口咖啡店位置示意圖">
+          <div class="pin">
+            <div class="ball">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1a3 3 0 0 1 0 6h-1"/><path d="M3 8h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8z"/>
+              </svg>
+            </div>
+            <div class="label">巷口咖啡店</div>
+          </div>
+        </div>
+
+        <div class="info-list">
+          <div class="info">
+            <div class="ic">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/>
+              </svg>
+            </div>
+            <div>
+              <div class="lb">地址</div>
+              <div class="va">台北市大安區文昌街 21 巷 3 號
+                <small>巷口第二間，藍色鐵門旁</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="info">
+            <div class="ic">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>
+              </svg>
+            </div>
+            <div>
+              <div class="lb">營業時間</div>
+              <div class="va">週一 – 週日 08:00 – 18:00
+                <small>週三公休 · 甜點售完會提早打烊</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="info">
+            <div class="ic">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16.9v2.4a1.7 1.7 0 0 1-1.9 1.7A17 17 0 0 1 3 5.9 1.7 1.7 0 0 1 4.7 4h2.4a1.7 1.7 0 0 1 1.7 1.4c.1.9.3 1.7.6 2.5a1.7 1.7 0 0 1-.4 1.8L8 10.6a14 14 0 0 0 5.4 5.4l.9-.9a1.7 1.7 0 0 1 1.8-.4c.8.3 1.6.5 2.5.6a1.7 1.7 0 0 1 1.4 1.6z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="lb">電話</div>
+              <div class="va">02 2700 1234
+                <small>六人以上訂位請提前一天來電</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta">
+          <a class="btn primary" href="https://maps.google.com/?q=台北市大安區文昌街21巷3號" target="_blank" rel="noopener">開啟地圖導航</a>
+          <a class="btn ghost" href="tel:0227001234">打電話</a>
+        </div>
+
+        <div class="footer-note">低消一杯飲品 · 不限時 · 寵物可落地（需牽繩）</div>
+      </section>
+
+    </div>
+
+    <nav class="tabbar" role="tablist">
+      <button class="tab active" data-view="home" aria-label="首頁">
+        <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>
+        <span class="lb">首頁</span>
+      </button>
+      <button class="tab" data-view="menu" aria-label="菜單">
+        <svg viewBox="0 0 24 24"><path d="M6 3v8a2.5 2.5 0 0 0 5 0V3"/><path d="M8.5 11v10"/><path d="M16.5 3c-1.4 1.6-2 3.4-2 5.4 0 1.4.8 2.3 2 2.3s2-.9 2-2.3c0-2-.6-3.8-2-5.4z"/><path d="M16.5 10.7V21"/></svg>
+        <span class="lb">菜單</span>
+      </button>
+      <button class="tab" data-view="story" aria-label="故事">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>
+        <span class="lb">故事</span>
+      </button>
+      <button class="tab" data-view="visit" aria-label="造訪">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-5.6-7-11.2A7 7 0 0 1 19 9.8C19 15.4 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.6"/></svg>
+        <span class="lb">造訪</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+  </script>
+  <script>
+  const tabs = document.querySelectorAll('.tab');
+  const views = document.querySelectorAll('.view');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const name = tab.dataset.view;
+      tabs.forEach(t => t.classList.toggle('active', t === tab));
+      views.forEach(v => {
+        const on = v.id === 'view-' + name;
+        v.classList.toggle('active', on);
+        if (on) {
+          v.scrollTop = 0;
+          v.style.animation = 'none';
+          void v.offsetWidth;
+          v.style.animation = '';
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>
