@@ -1,0 +1,30 @@
+{
+  "name": "巷口咖啡店",
+  "short_name": "巷口咖啡",
+  "description": "轉個彎，剛好遇見一杯好咖啡。台北巷弄裡的八坪咖啡店，菜單、故事與營業資訊。",
+  "lang": "zh-Hant",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#12100D",
+  "theme_color": "#12100D",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    {
+      "src": "icons/icon-192.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}
